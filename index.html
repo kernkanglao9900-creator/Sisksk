@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="lo">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ຮ້ານຂາຍ ID ເກມ</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            background-color: #f5f5f5;
+        }
+        header {
+            background-color: #ff6600;
+            color: white;
+            text-align: center;
+            padding: 20px;
+        }
+        nav {
+            background-color: #333;
+            overflow: hidden;
+        }
+        nav a {
+            float: left;
+            display: block;
+            color: white;
+            padding: 14px 20px;
+            text-decoration: none;
+        }
+        nav a:hover {
+            background-color: #575757;
+        }
+        .container {
+            max-width: 1200px;
+            margin: auto;
+            padding: 20px;
+        }
+        .game-card {
+            background-color: white;
+            border-radius: 5px;
+            padding: 15px;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        .game-card img {
+            width: 120px;
+            height: 120px;
+            border-radius: 5px;
+            margin-right: 20px;
+        }
+        .game-info {
+            flex: 1;
+        }
+        .game-info h3 {
+            margin: 0 0 10px 0;
+        }
+        .game-info p {
+            margin: 5px 0;
+        }
+        .game-card button {
+            background-color: #ff6600;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 3px;
+            cursor: pointer;
+        }
+        .game-card button:hover {
+            background-color: #e65c00;
+        }
+        form {
+            background-color: white;
+            padding: 20px;
+            border-radius: 5px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            margin-top: 30px;
+        }
+        form h2 {
+            margin-top: 0;
+        }
+        form input, form select {
+            width: 100%;
+            padding: 10px;
+            margin-top: 10px;
+            margin-bottom: 20px;
+            border-radius: 3px;
+            border: 1px solid #ccc;
+        }
+        form button {
+            background-color: #28a745;
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            border-radius: 3px;
+            cursor: pointer;
+        }
+        form button:hover {
+            background-color: #218838;
+        }
+        footer {
+            text-align: center;
+            padding: 20px;
+            background-color: #333;
+            color: white;
+            margin-top: 30px;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>ຮ້ານຂາຍ ID ເກມ</h1>
+        <p>ຊື້ ID ເກມ ການເຕີມເງິນ ແລະສິນຄ້າອື່ນໆ ທຸກຢ່າງຢູ່ນີ້!</p>
+    </header>
+
+    <nav>
+        <a href="#home">ໜ້າຫຼັກ</a>
+        <a href="#topup">ເຕີມເງິນ</a>
+        <a href="#contact">ຕິດຕໍ່</a>
+    </nav>
+
+    <div class="container" id="home">
+        <h2>ສິນຄ້າ ID ເກມ</h2>
+
+        <div class="game-card">
+            <img src="https://via.placeholder.com/120" alt="PUBG Mobile">
+            <div class="game-info">
+                <h3>ID ຂອງ PUBG Mobile</h3>
+                <p>ລາຄາ: 50,000 LAK</p>
+            </div>
+            <button onclick="order('PUBG Mobile', 50000)">ສັ່ງຊື້</button>
+        </div>
+
+        <div class="game-card">
+            <img src="https://via.placeholder.com/120" alt="Free Fire">
+            <div class="game-info">
+                <h3>ID ຂອງ Free Fire</h3>
+                <p>ລາຄາ: 30,000 LAK</p>
+            </div>
+            <button onclick="order('Free Fire', 30000)">ສັ່ງຊື້</button>
+        </div>
+
+        <div class="game-card">
+            <img src="https://via.placeholder.com/120" alt="Mobile Legends">
+            <div class="game-info">
+                <h3>ID ຂອງ Mobile Legends</h3>
+                <p>ລາຄາ: 40,000 LAK</p>
+            </div>
+            <button onclick="order('Mobile Legends', 40000)">ສັ່ງຊື້</button>
+        </div>
+    </div>
+
+    <div class="container" id="topup">
+        <form id="orderForm">
+            <h2>ແບບຟອມສັ່ງຊື້ / ເຕີມເງິນ</h2>
+
+            <label>ຊື່ແລະນາມສະກຸນ:</label>
+            <input type="text" id="name" placeholder="ປ້ອນຊື່ແລະນາມສະກຸນ" required>
+
+            <label>ອີເມວ:</label>
+            <input type="email" id="email" placeholder="ປ້ອນອີເມວ" required>
+
+            <label>ເບີໂທລະສັບ:</label>
+            <input type="text" id="phone" placeholder="ປ້ອນເບີໂທລະສັບ" required>
+
+            <label>ເກມທີ່ຈະຊື້ / ເຕີມເງິນ:</label>
+            <input type="text" id="game" readonly required>
+
+            <label>ລາຄາ:</label>
+            <input type="text" id="price" readonly required>
+
+            <button type="submit">ສັ່ງຊື້ / ເຕີມເງິນ</button>
+        </form>
+    </div>
+
+    <footer id="contact">
+        <p>ຕິດຕໍ່: example@email.com | ເບີໂທ: 020-12345678</p>
+        <p>&copy; 2026 ຮ້ານຂາຍ ID ເກມ. ທຸກສິງເປັນສະຫຼຸບທາງກົດໝາຍ.</p>
+    </footer>
+
+    <script>
+        function order(gameName, gamePrice) {
+            document.getElementById('game').value = gameName;
+            document.getElementById('price').value = gamePrice + " LAK";
+            window.scrollTo({ top: document.getElementById('orderForm').offsetTop, behavior: 'smooth' });
+        }
+
+        document.getElementById('orderForm').addEventListener('submit', function(e){
+            e.preventDefault();
+            const name = document.getElementById('name').value;
+            const email = document.getElementById('email').value;
+            const phone = document.getElementById('phone').value;
+            const game = document.getElementById('game').value;
+            const price = document.getElementById('price').value;
+
+            alert(`ຂອບໃຈ ${name}!\nທ່ານໄດ້ສັ່ງຊື້ / ເຕີມເງິນ ${game} ລາຄາ ${price} ແລ້ວ.\nພວກເຮົາຈະຕິດຕໍ່ທ່ານທາງ ${email} ຫຼື ${phone}`);
+            document.getElementById('orderForm').reset();
+        });
+    </script>
+</body>
+</html>
